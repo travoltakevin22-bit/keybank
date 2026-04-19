@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Bank</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: url('bank logo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: #0066cc;
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #0066cc;
+            font-size: 16px;
+        }
+
+        .banks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .bank-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .bank-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .bank-logo {
+            width: 180px;
+            height: 80px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bank-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .bank-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .login-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* Region Bank - Navy Blue */
+        .region-bank .login-btn {
+            background: #003366;
+            color: white;
+        }
+
+        .region-bank .login-btn:hover {
+            background: #002244;
+        }
+
+        /* Chase Bank - Blue */
+        .chase-bank .login-btn {
+            background: #117ACA;
+            color: white;
+        }
+
+        .chase-bank .login-btn:hover {
+            background: #0d5ea8;
+        }
+
+        /* Wells Fargo - Red */
+        .wells-fargo .login-btn {
+            background: #d71e28;
+            color: white;
+        }
+
+        .wells-fargo .login-btn:hover {
+            background: #b31820;
+        }
+
+        /* PNC Bank - Orange */
+        .pnc-bank .login-btn {
+            background: #ff6600;
+            color: white;
+        }
+
+        .pnc-bank .login-btn:hover {
+            background: #e55a00;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #0066cc;
+            font-size: 12px;
+        }
+
+        .equal-housing {
+            margin-bottom: 15px;
+        }
+
+        .equal-housing img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .footer a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .banks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+
+        /* Articles Section */
+        .articles-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .articles-section h2 {
+            color: #0066cc;
+            font-size: 28px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .article-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #0066cc;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.15);
+        }
+
+        .article-card h3 {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .article-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #0066cc;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: #004d99;
+        }
+
+        @media (max-width: 768px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .articles-section {
+                padding: 25px;
+            }
+
+            .articles-section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Select Your Bank</h1>
+            <p>Choose your preferred bank to access Zelle Transactions</p>
+        </div>
+
+        <div class="banks-grid">
+            <!-- Region Bank -->
+            <a href="https://regionbank.vercel.app" target="_blank" class="bank-card region-bank">
+                <div class="bank-logo">
+                    <img src="regions.png" alt="Region Bank Logo">
+                </div>
+                <div class="bank-description">
+                    Login to manage your checking, savings, and credit cards.
+                </div>
+                <span class="login-btn">Sign On</span>
+            </a>
+
+            <!-- Chase Bank -->
+            <a href="https://chase-topaz.vercel.app" target="_blank" class="bank-card chase-bank">
+                <div class="bank-logo">
+                    <img src="chase.png" alt="Chase Bank Logo">
+                </div>
+                <div class="bank-description">
+                    Access your Chase accounts, pay bills, and transfer funds.
+                </div>
+                <span class="login-btn">Sign In</span>
+            </a>
+
+            <!-- Wells Fargo -->
+            <a href="https://wellsfargo-com-sand.vercel.app/" target="_blank" class="bank-card wells-fargo">
+                <div class="bank-logo">
+                    <img src="wellsfargo.png" alt="Wells Fargo Logo">
+                </div>
+                <div class="bank-description">
+                    Login to view accounts, transactions, and online services.
+                </div>
+                <span class="login-btn">Sign On</span>
+            </a>
+
+            <!-- PNC Bank -->
+            <a href="https://pnc-bank.vercel.app" target="_blank" class="bank-card pnc-bank">
+                <div class="bank-logo">
+                    <img src="pnc 2.png" alt="PNC Bank Logo">
+                </div>
+                <div class="bank-description">
+                    Sign in to manage your accounts, payments, and transfers.
+                </div>
+                <span class="login-btn">Sign In</span>
+            </a>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="articles-section">
+            <h2>Latest Banking Insights</h2>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <h3>Secure Your Online Banking</h3>
+                    <p>Learn best practices for protecting your accounts from fraud and unauthorized access. Enable two-factor authentication and monitor your transactions regularly.</p>
+                    <span class="read-more">Read More →</span>
+                </article>
+                <article class="article-card">
+                    <h3>Understanding Zelle Transfers</h3>
+                    <p>Send money instantly to friends and family with Zelle. Most transfers complete within minutes when both parties are enrolled.</p>
+                    <span class="read-more">Read More →</span>
+                </article>
+                <article class="article-card">
+                    <h3>Mobile Banking Tips</h3>
+                    <p>Manage your finances on the go with mobile banking apps. Deposit checks, pay bills, and track spending from anywhere.</p>
+                    <span class="read-more">Read More →</span>
+                </article>
+                <article class="article-card">
+                    <h3>Financial Wellness Guide</h3>
+                    <p>Build healthy money habits with our comprehensive guide to budgeting, saving, and achieving your financial goals.</p>
+                    <span class="read-more">Read More →</span>
+                </article>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="equal-housing">
+                <img src="Equal-Housing-emblem.jpg" alt="Equal Housing Lender">
+            </div>
+            <p>© 2026 Bank Portal. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
